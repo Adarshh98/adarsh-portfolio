@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adarsh Yadav | MCA Developer & Data Analyst</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Extraordinary UI: Animated Background Orbs */
+        .orb {
+            position: fixed; width: 600px; height: 600px; border-radius: 50%;
+            filter: blur(140px); z-index: -1; opacity: 0.25;
+            animation: float 25s infinite alternate;
+        }
+        .orb-1 { background: #6366f1; top: -10%; left: -10%; }
+        .orb-2 { background: #22d3ee; bottom: -10%; right: -10%; animation-delay: -7s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -60px) scale(1.1); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        /* Glassmorphism Components */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover { border-color: rgba(99, 102, 241, 0.4); transform: translateY(-8px); }
+
+        /* Fixed Image Alignment Frame */
+        .profile-container {
+            width: 100%; max-width: 450px; aspect-ratio: 1/1;
+            background: linear-gradient(45deg, #6366f1, #22d3ee);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            padding: 8px; animation: morph 10s ease-in-out infinite;
+            overflow: hidden; display: flex; justify-content: center; align-items: center;
+        }
+        .profile-container img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+
+        .text-shine {
+            background: linear-gradient(to right, #818cf8, #22d3ee, #fb7185, #818cf8);
+            background-size: 200% auto; -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; animation: shine 5s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        #cv-modal, #chatbot-window { display: none; }
+        #cv-modal.active, #chatbot-window.active { display: flex; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <header class="fixed w-full top-0 z-50 p-6">
+        <nav class="max-w-7xl mx-auto flex justify-between items-center glass-card px-8 py-4">
+            <a href="#" class="text-2xl font-extrabold tracking-tighter">ADARSH<span class="text-indigo-500">.</span></a>
+            <div class="hidden md:flex space-x-8 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                <button onclick="toggleCV()" class="text-indigo-400 border border-indigo-500/30 px-4 py-1 rounded-lg hover:bg-indigo-400 hover:text-white transition-all">View CV</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 pt-32">
+        <section id="about" class="min-h-[80vh] grid md:grid-cols-2 gap-12 items-center mb-20">
+            <div class="space-y-6 order-2 md:order-1">
+                <div class="inline-block px-4 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold uppercase tracking-widest">MCA 2025 Graduate</div>
+                <h1 class="text-6xl md:text-8xl font-extrabold tracking-tighter leading-none">
+                    Engineering <br><span class="text-shine">Intelligence.</span>
+                </h1>
+                <p class="text-slate-400 text-lg leading-relaxed border-l-2 border-indigo-500/30 pl-6">
+                    I am **Adarsh Yadav**, an MCA professional specializing in **ASP.NET Core**, **Java**, and **Python Analytics**. Based in Prayagraj, I bridge the gap between stable backend architectures and deep data insights.
+                </p>
+                <div class="flex gap-4">
+                    <button onclick="toggleCV()" class="px-8 py-4 bg-indigo-600 rounded-2xl font-bold shadow-lg shadow-indigo-500/20 hover:scale-105 transition-all text-white">My Resume</button>
+                    <a href="#contact" class="px-8 py-4 glass-card font-bold hover:bg-white/5 transition-all text-white">Hire Me</a>
+                </div>
+            </div>
+            <div class="flex justify-center order-1 md:order-2">
+                <div class="profile-container"><img src="wall.jpg" alt="Adarsh Yadav"></div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-20">
+            <h2 class="text-3xl font-bold mb-12 flex items-center gap-4"><span class="w-12 h-px bg-indigo-500"></span> Core Projects</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="text-indigo-400 font-mono text-[10px] mb-2 uppercase">ASP.NET MVC</div>
+                        <h3 class="text-2xl font-bold mb-4">PTNS University Portal</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">A comprehensive multi-department portal for **Pandit Shambhu Nath Shukla University** using .NET MVC and SQL Server.</p>
+                    </div>
+                    <div class="mt-6 flex gap-3 text-[10px] font-bold text-slate-500"><span>C#</span><span>SQL SERVER</span><span>RAZOR</span></div>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="text-emerald-400 font-mono text-[10px] mb-2 uppercase">Full Stack</div>
+                        <h3 class="text-2xl font-bold mb-4">FoodPicky Platform</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">A full-stack e-commerce food ordering platform featuring restaurant registration and secure user order workflows.</p>
+                    </div>
+                    <div class="mt-6 flex gap-3 text-[10px] font-bold text-slate-500"><span>JAVA</span><span>PHP</span><span>MYSQL</span></div>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col justify-between border-indigo-500/30">
+                    <div>
+                        <div class="text-cyan-400 font-mono text-[10px] mb-2 uppercase">Interactive Design</div>
+                        <h3 class="text-2xl font-bold mb-4">Career Counselling Hub</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">An interactive guidance website designed to help students navigate career paths using modern web technologies.</p>
+                    </div>
+                    <div class="mt-6 flex gap-3 text-[10px] font-bold text-slate-500"><span>HTML5</span><span>CSS3</span><span>JS</span></div>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col justify-between lg:col-span-3">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <div class="text-purple-400 font-mono text-[10px] mb-2 uppercase">Data Handling</div>
+                            <h3 class="text-2xl font-bold mb-4">Sports Recruitment Database</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Advanced data management system for sports quota recruitment. Features complex SQL joins, scrutiny logs, and automated recruitment analytics.</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-xl border border-white/10 text-[10px] font-mono">
+                            <span class="text-indigo-400">// SQL Data Workflow</span><br>
+                            SELECT applicants.name, logs.status <br>
+                            FROM applicants <br>
+                            JOIN scrutiny_logs ON applicants.id = logs.applicant_id <br>
+                            WHERE logs.event = 'Sports_Quota_Recruitment';
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-24">
+            <h2 class="text-3xl font-bold mb-12 flex items-center gap-4"><span class="w-12 h-px bg-indigo-500"></span> Let's Connect</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-4xl font-bold mb-6">Have a project?</h3>
+                    <p class="text-slate-400 leading-relaxed mb-6">Whether it's a **.NET Web Portal**, a **Java application**, or **Data Analysis**, I'm ready to build it.</p>
+                    <div class="text-indigo-400 font-bold">demo@gmail.com</div>
+                </div>
+                <div class="glass-card p-8">
+                    <form id="hireForm" class="space-y-4">
+                        <input type="text" id="name" placeholder="Full Name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-indigo-500">
+                        <textarea id="message" placeholder="Project Details" rows="4" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-indigo-500"></textarea>
+                        <button type="submit" class="w-full bg-indigo-600 py-4 rounded-xl font-bold hover:bg-indigo-500 transition-all text-white">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="chatbot-container" class="fixed bottom-6 right-6 z-[100]">
+        <button onclick="toggleChat()" class="w-16 h-16 bg-indigo-600 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all text-white text-2xl"><i class="fas fa-robot"></i></button>
+        <div id="chatbot-window" class="absolute bottom-20 right-0 w-[320px] h-[450px] glass-card flex-col overflow-hidden bg-slate-900/90 shadow-2xl">
+            <div class="p-4 bg-indigo-600 flex justify-between items-center text-white"><span class="font-bold text-sm">Adarsh AI</span><button onclick="toggleChat()"><i class="fas fa-times"></i></button></div>
+            <div id="msgs" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs">
+                <div class="bg-indigo-900/40 p-3 rounded-2xl rounded-tl-none border border-indigo-500/30">Ask me about Adarsh's **MCA**, **FoodPicky**, **PTNS Website**, or **contact info**!</div>
+            </div>
+            <div class="p-3 border-t border-white/10 flex gap-2"><input type="text" id="ci" placeholder="Ask something..." class="flex-grow bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none"><button onclick="chat()" class="bg-indigo-600 px-3 rounded-xl text-white"><i class="fas fa-paper-plane"></i></button></div>
+        </div>
+    </div>
+
+    <div id="cv-modal" class="fixed inset-0 z-[100] bg-black/95 items-center justify-center p-4">
+        <div class="max-w-4xl w-full h-[85vh] glass-card overflow-hidden flex flex-col">
+            <div class="p-4 bg-slate-900 flex justify-between items-center text-white font-bold"><span>Adarsh_Yadav_CV.pdf</span><button onclick="toggleCV()"><i class="fas fa-times"></i></button></div>
+            <iframe src="my_cv.pdf" class="w-full h-full bg-white"></iframe>
+        </div>
+    </div>
+
+    <script>
+        function toggleCV() { document.getElementById('cv-modal').classList.toggle('active'); }
+        function toggleChat() { document.getElementById('chatbot-window').classList.toggle('active'); }
+        function chat() {
+            const i = document.getElementById('ci'), m = document.getElementById('msgs'), t = i.value.toLowerCase();
+            if (!t) return;
+            m.innerHTML += `<div class="bg-indigo-600/30 p-2 rounded-xl ml-auto max-w-[80%]">${i.value}</div>`;
+            i.value = '';
+            let r = "Ask about .NET, Java, or MCA!";
+            if (t.includes("email") || t.includes("contact")) r = "Contact Adarsh at: **demo@gmail.com**";
+            else if (t.includes("mca")) r = "Adarsh is an **MCA Graduate (2025)**.";
+            else if (t.includes("food") || t.includes("picky")) r = "FoodPicky is his full-stack Java/PHP ordering platform.";
+            else if (t.includes("ptns") || t.includes("university")) r = "He built the multi-department **PTNS University Portal** using .NET MVC.";
+            setTimeout(() => { m.innerHTML += `<div class="bg-slate-800 p-2 rounded-xl mr-auto max-w-[80%]">${r}</div>`; m.scrollTop = m.scrollHeight; }, 500);
+        }
+        document.getElementById('hireForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.location.href = `mailto:demo@gmail.com?subject=Portfolio Inquiry&body=${document.getElementById('message').value}`;
+        });
+    </script>
+</body>
+</html>
